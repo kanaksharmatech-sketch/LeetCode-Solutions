@@ -18,5 +18,6 @@
 # Problems Solved
   no  |Problem                 |Topic  |Difficulty|
   1480|Running Sum of 1D Array |Arrays |Easy|
+  1929|Concatenation of Array  |Arrays |Easy|
 # Goal
   To improve my problem-solving skills and strengthen my DSA concepts through consistent practice.

@@ -1,0 +1,60 @@
+name: Organize LeetHub Solutions
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Move problems into topic folders
+        run: |
+          python3 -c '
+          import os, re, shutil
+
+          # Folders to ignore at the root level
+          ignore = {".git", ".github", "Arrays", "Strings", "Math", "Hash-Table", "Dynamic-Programming", "Two-Pointers", "Binary-Search", "Trees", "Graphs", "Linked-List", "Stack", "Queue", "Greedy", "Bit-Manipulation", "Uncategorized"}
+
+          for item in os.listdir("."):
+              if not os.path.isdir(item) or item in ignore:
+                  continue
+              # Match standard LeetHub folders (e.g., 1295-find-numbers-...)
+              if not re.match(r"^\d+-", item):
+                  continue
+
+              readme_path = os.path.join(item, "README.md")
+              target_folder = "Uncategorized"
+
+              if os.path.exists(readme_path):
+                  with open(readme_path, "r", encoding="utf-8", errors="ignore") as f:
+                      content = f.read()
+                  # Look for LeetHub Topic Tags or Difficulty
+                  tag_match = re.search(r"##\s*Topics.*?\n([^\n]+)", content, re.IGNORECASE | re.DOTALL)
+                  if tag_match:
+                      first_tag = tag_match.group(1).split(",")[0].strip(" -*`#")
+                      if first_tag:
+                          target_folder = first_tag.replace(" ", "-")
+
+              os.makedirs(target_folder, exist_ok=True)
+              dest = os.path.join(target_folder, item)
+              if os.path.exists(dest):
+                  shutil.rmtree(dest)
+              shutil.move(item, dest)
+              print(f"Moved {item} -> {target_folder}/")
+          '
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --staged --quiet || git commit -m "chore: organize LeetHub solutions into folders"
+          git push

@@ -14,24 +14,26 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Required so git log can read LeetHub's original commit message
 
-      - name: Move problems into topic folders
+      - name: Move problems and preserve LeetHub commit messages
         run: |
           python3 -c '
-          import os, re, shutil
+          import os, re, shutil, subprocess
 
           # Map LeetCode singular tags to your preferred folder names
           tag_map = {
               "Array": "Arrays",
               "String": "Strings",
-              "Hash Table": "Hash-Table",
-              "Dynamic Programming": "Dynamic-Programming",
-              "Two Pointers": "Two-Pointers",
-              "Binary Search": "Binary-Search",
+              "Hash Table": "Hashing",
+              "Dynamic Programming": "Dynamic_Programming",
+              "Two Pointers": "Two_Pointers",
+              "Binary Search": "Binary_Search",
               "Tree": "Trees",
               "Graph": "Graphs",
-              "Linked List": "Linked-List",
-              "Bit Manipulation": "Bit-Manipulation",
+              "Linked List": "Linked_List",
+              "Bit Manipulation": "Bit_Manipulation",
           }
 
           # 1. Read topic mappings from the ROOT README.md where LeetHub stores them
@@ -40,25 +42,21 @@ jobs:
               with open("README.md", "r", encoding="utf-8", errors="ignore") as f:
                   current_topic = None
                   for line in f:
-                      # Match headers like "## Array" or "### Array"
                       header = re.match(r"^#{2,3}\s+(.+)", line.strip())
                       if header:
                           topic_name = header.group(1).strip()
                           if topic_name.lower() not in {"leetcode topics", "stats"}:
                               current_topic = topic_name
-                      # Match problem folder names in markdown links
                       if current_topic:
                           for match in re.findall(r"(\d+-[a-z0-9-]+)", line, re.IGNORECASE):
                               if match not in root_topics:
                                   root_topics[match] = current_topic
 
-          def get_target_folder(folder_name):
-              # Check root README map first
+          def get_target_folder(folder_name, full_path):
               if folder_name in root_topics:
                   raw = root_topics[folder_name]
-                  return tag_map.get(raw, raw.replace(" ", "-"))
-              # Fallback: check individual README if it has Topics
-              readme_path = os.path.join(folder_name, "README.md")
+                  return tag_map.get(raw, raw.replace(" ", "_"))
+              readme_path = os.path.join(full_path, "README.md")
               if os.path.exists(readme_path):
                   with open(readme_path, "r", encoding="utf-8", errors="ignore") as f:
                       content = f.read()
@@ -66,39 +64,65 @@ jobs:
                   if m:
                       raw = m.group(1).split(",")[0].strip(" -*`#")
                       if raw:
-                          return tag_map.get(raw, raw.replace(" ", "-"))
+                          return tag_map.get(raw, raw.replace(" ", "_"))
               return "Uncategorized"
 
-          # 2. Check both root directory AND Uncategorized/ to re-sort already moved problems
+          def get_leethub_commit_msg(path):
+              # Grab the most recent commit message that touched this folder and contains "LeetHub"
+              res = subprocess.run(
+                  ["git", "log", "--grep=LeetHub", "-n", "1", "--pretty=format:%s", "--", path],
+                  capture_output=True, text=True
+              )
+              msg = res.stdout.strip()
+              if msg:
+                  return msg
+              # Fallback to the latest commit message on that folder
+              res2 = subprocess.run(
+                  ["git", "log", "-n", "1", "--pretty=format:%s", "--", path],
+                  capture_output=True, text=True
+              )
+              return res2.stdout.strip() or "chore: organize LeetHub solution"
+
+          # Configure bot identity for commits
+          subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], check=True)
+
+          # Check both root directory and Uncategorized/
           search_roots = ["."]
           if os.path.isdir("Uncategorized"):
               search_roots.append("Uncategorized")
 
+          moved_any = False
           for base in search_roots:
               for item in os.listdir(base):
                   full_path = os.path.join(base, item)
                   if not os.path.isdir(full_path) or not re.match(r"^\d+-", item):
                       continue
-                  target_folder = get_target_folder(item)
-                  # Skip if it is already in the right place
+
+                  target_folder = get_target_folder(item, full_path)
                   if base == target_folder or (base == "Uncategorized" and target_folder == "Uncategorized"):
                       continue
+
+                  # Read original LeetHub commit message BEFORE moving the folder
+                  commit_msg = get_leethub_commit_msg(full_path)
+
                   os.makedirs(target_folder, exist_ok=True)
                   dest = os.path.join(target_folder, item)
                   if os.path.exists(dest):
                       shutil.rmtree(dest)
-                  shutil.move(full_path, dest)
-                  print(f"Moved {full_path} -> {dest}")
 
-          # Clean up empty Uncategorized folder
+                  shutil.move(full_path, dest)
+                  subprocess.run(["git", "add", "-A"], check=True)
+                  # Commit each moved problem with its own LeetHub message
+                  diff_check = subprocess.run(["git", "diff", "--staged", "--quiet"])
+                  if diff_check.returncode != 0:
+                      subprocess.run(["git", "commit", "-m", commit_msg], check=True)
+                      moved_any = True
+                      print(f"Moved {full_path} -> {dest} | Commit: {commit_msg}")
+
           if os.path.isdir("Uncategorized") and not os.listdir("Uncategorized"):
               os.rmdir("Uncategorized")
-          '
 
-      - name: Commit and push changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
-          git diff --staged --quiet || git commit -m "chore: organize LeetHub solutions into topic folders"
-          git push
+          if moved_any:
+              subprocess.run(["git", "push"], check=True)
+          '

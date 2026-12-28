@@ -1,27 +1,51 @@
-# LeetCode Solutions
-  My solution to LeetCode problems using Java
+<!-- Dynamic Header -->
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&pause=1000&color=00B4D8&center=true&vCenter=true&width=600&lines=Hi+%F0%9F%91%8B%2C+I'm+Kanak+Sharma;Passionate+Coder+%26+Problem+Solver;Always+Learning+%26+Building!" alt="Typing SVG" />
+</div>
 
-# About
-  This repository contains my Data Structures and Algorithms practice and problem-solving journey.
-# Language
-  Java
-# Topics Covered
-  -Arrays
-  -Strings
-  -Bit Manipulation
-  -Searching
-  -Sorting
-  -Linked List
-  -Stack
-  -Queue
-  -Trees
-  -Graphs
-# Problems Solved
-  no  |Problem                 |Topic  |Difficulty|
-  1480|Running Sum of 1D Array |Arrays           |Easy |
-  1929|Concatenation of Array  |Arrays           |Easy |
-  1672|Richest Customer Wealth |Arrays           |Easy |
-  231 |Power of one            |Bit manipulation |Easy |
-  1295|Even digit numbers      |Arrays           |Easy |
-# Goal
-  To improve my problem-solving skills and strengthen my DSA concepts through consistent practice.
+<p align="center">
+  <a href="https://leetcode.com/u/Kanak_Sharma07/">
+    <img src="https://img.shields.io/badge/LeetCode-Kanak__Sharma07-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" />
+  </a>
+  <a href="https://github.com/YOUR_GITHUB_USERNAME">
+    <img src="https://img.shields.io/badge/GitHub-Connect-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+</p>
+
+---
+
+### 👨‍💻 About Me
+- 🔭 Currently practicing **Data Structures & Algorithms** on LeetCode.
+- 🌱 Learning and building awesome projects.
+- ⚡ Fun fact: Every green square counts!
+
+---
+
+### 🧩 Dynamic LeetCode Stats
+<div align="center">
+  <a href="https://leetcode.com/u/Kanak_Sharma07/">
+    <img src="https://leetcard.jacoblin.cool/Kanak_Sharma07?theme=dark&font=Karma&ext=heatmap" alt="Kanak_Sharma07's LeetCode Stats" />
+  </a>
+</div>
+
+---
+
+### 📊 Dynamic GitHub Stats
+<div align="center">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=YOUR_GITHUB_USERNAME&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub Stats" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_GITHUB_USERNAME&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
+</div>
+
+<div align="center">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=YOUR_GITHUB_USERNAME&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
+</div>
+
+---
+
+### 👀 Profile Views
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=YOUR_GITHUB_USERNAME&color=00B4D8&style=flat-square&label=Profile+Views" alt="Profile Views" />
+</p>

@@ -20,35 +20,79 @@ jobs:
           python3 -c '
           import os, re, shutil
 
-          # Folders to ignore at the root level
-          ignore = {".git", ".github", "Arrays", "Strings", "Math", "Hash-Table", "Dynamic-Programming", "Two-Pointers", "Binary-Search", "Trees", "Graphs", "Linked-List", "Stack", "Queue", "Greedy", "Bit-Manipulation", "Uncategorized"}
+          # Map LeetCode singular tags to your preferred folder names
+          tag_map = {
+              "Array": "Arrays",
+              "String": "Strings",
+              "Hash Table": "Hash-Table",
+              "Dynamic Programming": "Dynamic-Programming",
+              "Two Pointers": "Two-Pointers",
+              "Binary Search": "Binary-Search",
+              "Tree": "Trees",
+              "Graph": "Graphs",
+              "Linked List": "Linked-List",
+              "Bit Manipulation": "Bit-Manipulation",
+          }
 
-          for item in os.listdir("."):
-              if not os.path.isdir(item) or item in ignore:
-                  continue
-              # Match standard LeetHub folders (e.g., 1295-find-numbers-...)
-              if not re.match(r"^\d+-", item):
-                  continue
+          # 1. Read topic mappings from the ROOT README.md where LeetHub stores them
+          root_topics = {}
+          if os.path.exists("README.md"):
+              with open("README.md", "r", encoding="utf-8", errors="ignore") as f:
+                  current_topic = None
+                  for line in f:
+                      # Match headers like "## Array" or "### Array"
+                      header = re.match(r"^#{2,3}\s+(.+)", line.strip())
+                      if header:
+                          topic_name = header.group(1).strip()
+                          if topic_name.lower() not in {"leetcode topics", "stats"}:
+                              current_topic = topic_name
+                      # Match problem folder names in markdown links
+                      if current_topic:
+                          for match in re.findall(r"(\d+-[a-z0-9-]+)", line, re.IGNORECASE):
+                              if match not in root_topics:
+                                  root_topics[match] = current_topic
 
-              readme_path = os.path.join(item, "README.md")
-              target_folder = "Uncategorized"
-
+          def get_target_folder(folder_name):
+              # Check root README map first
+              if folder_name in root_topics:
+                  raw = root_topics[folder_name]
+                  return tag_map.get(raw, raw.replace(" ", "-"))
+              # Fallback: check individual README if it has Topics
+              readme_path = os.path.join(folder_name, "README.md")
               if os.path.exists(readme_path):
                   with open(readme_path, "r", encoding="utf-8", errors="ignore") as f:
                       content = f.read()
-                  # Look for LeetHub Topic Tags or Difficulty
-                  tag_match = re.search(r"##\s*Topics.*?\n([^\n]+)", content, re.IGNORECASE | re.DOTALL)
-                  if tag_match:
-                      first_tag = tag_match.group(1).split(",")[0].strip(" -*`#")
-                      if first_tag:
-                          target_folder = first_tag.replace(" ", "-")
+                  m = re.search(r"##\s*Topics.*?\n([^\n]+)", content, re.IGNORECASE | re.DOTALL)
+                  if m:
+                      raw = m.group(1).split(",")[0].strip(" -*`#")
+                      if raw:
+                          return tag_map.get(raw, raw.replace(" ", "-"))
+              return "Uncategorized"
 
-              os.makedirs(target_folder, exist_ok=True)
-              dest = os.path.join(target_folder, item)
-              if os.path.exists(dest):
-                  shutil.rmtree(dest)
-              shutil.move(item, dest)
-              print(f"Moved {item} -> {target_folder}/")
+          # 2. Check both root directory AND Uncategorized/ to re-sort already moved problems
+          search_roots = ["."]
+          if os.path.isdir("Uncategorized"):
+              search_roots.append("Uncategorized")
+
+          for base in search_roots:
+              for item in os.listdir(base):
+                  full_path = os.path.join(base, item)
+                  if not os.path.isdir(full_path) or not re.match(r"^\d+-", item):
+                      continue
+                  target_folder = get_target_folder(item)
+                  # Skip if it is already in the right place
+                  if base == target_folder or (base == "Uncategorized" and target_folder == "Uncategorized"):
+                      continue
+                  os.makedirs(target_folder, exist_ok=True)
+                  dest = os.path.join(target_folder, item)
+                  if os.path.exists(dest):
+                      shutil.rmtree(dest)
+                  shutil.move(full_path, dest)
+                  print(f"Moved {full_path} -> {dest}")
+
+          # Clean up empty Uncategorized folder
+          if os.path.isdir("Uncategorized") and not os.listdir("Uncategorized"):
+              os.rmdir("Uncategorized")
           '
 
       - name: Commit and push changes
@@ -56,5 +100,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git diff --staged --quiet || git commit -m "chore: organize LeetHub solutions into folders"
+          git diff --staged --quiet || git commit -m "chore: organize LeetHub solutions into topic folders"
           git push

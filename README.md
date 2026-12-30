@@ -65,6 +65,7 @@
 |  |
 | ------- |
 | [1295-find-numbers-with-even-number-of-digits](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1295-find-numbers-with-even-number-of-digits) |
+| [2469-convert-the-temperature](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/2469-convert-the-temperature) |
 ## Simulation
 |  |
 | ------- |

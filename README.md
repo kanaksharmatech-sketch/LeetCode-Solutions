@@ -66,6 +66,7 @@
 | ------- |
 | [0412-fizz-buzz](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/0412-fizz-buzz) |
 | [1295-find-numbers-with-even-number-of-digits](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1295-find-numbers-with-even-number-of-digits) |
+| [1342-number-of-steps-to-reduce-a-number-to-zero](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1342-number-of-steps-to-reduce-a-number-to-zero) |
 | [1523-count-odd-numbers-in-an-interval-range](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1523-count-odd-numbers-in-an-interval-range) |
 | [2469-convert-the-temperature](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/2469-convert-the-temperature) |
 ## Simulation
@@ -87,4 +88,8 @@
 | ------- |
 | [0412-fizz-buzz](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/0412-fizz-buzz) |
 | [2496-maximum-value-of-a-string-in-an-array](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/2496-maximum-value-of-a-string-in-an-array) |
+## Bit Manipulation
+|  |
+| ------- |
+| [1342-number-of-steps-to-reduce-a-number-to-zero](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1342-number-of-steps-to-reduce-a-number-to-zero) |
 <!---LeetCode Topics End-->

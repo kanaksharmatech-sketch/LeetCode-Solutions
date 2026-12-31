@@ -64,6 +64,7 @@
 ## Math
 |  |
 | ------- |
+| [0412-fizz-buzz](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/0412-fizz-buzz) |
 | [1295-find-numbers-with-even-number-of-digits](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1295-find-numbers-with-even-number-of-digits) |
 | [1523-count-odd-numbers-in-an-interval-range](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1523-count-odd-numbers-in-an-interval-range) |
 | [2469-convert-the-temperature](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/2469-convert-the-temperature) |
@@ -71,6 +72,7 @@
 |  |
 | ------- |
 | [0054-spiral-matrix](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/0054-spiral-matrix) |
+| [0412-fizz-buzz](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/0412-fizz-buzz) |
 | [1929-concatenation-of-array](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1929-concatenation-of-array) |
 ## Matrix
 |  |
@@ -83,5 +85,6 @@
 ## String
 |  |
 | ------- |
+| [0412-fizz-buzz](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/0412-fizz-buzz) |
 | [2496-maximum-value-of-a-string-in-an-array](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/2496-maximum-value-of-a-string-in-an-array) |
 <!---LeetCode Topics End-->

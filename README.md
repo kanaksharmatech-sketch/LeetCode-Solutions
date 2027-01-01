@@ -59,6 +59,7 @@
 | [0485-max-consecutive-ones](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/0485-max-consecutive-ones) |
 | [1295-find-numbers-with-even-number-of-digits](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1295-find-numbers-with-even-number-of-digits) |
 | [1480-running-sum-of-1d-array](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1480-running-sum-of-1d-array) |
+| [1662-check-if-two-string-arrays-are-equivalent](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1662-check-if-two-string-arrays-are-equivalent) |
 | [1929-concatenation-of-array](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1929-concatenation-of-array) |
 | [2496-maximum-value-of-a-string-in-an-array](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/2496-maximum-value-of-a-string-in-an-array) |
 ## Math
@@ -88,6 +89,7 @@
 |  |
 | ------- |
 | [0412-fizz-buzz](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/0412-fizz-buzz) |
+| [1662-check-if-two-string-arrays-are-equivalent](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/1662-check-if-two-string-arrays-are-equivalent) |
 | [2496-maximum-value-of-a-string-in-an-array](https://github.com/kanaksharmatech-sketch/LeetCode-Solutions/tree/master/2496-maximum-value-of-a-string-in-an-array) |
 ## Bit Manipulation
 |  |
